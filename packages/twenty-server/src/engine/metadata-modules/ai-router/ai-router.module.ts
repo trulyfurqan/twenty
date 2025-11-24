@@ -8,13 +8,20 @@ import { ObjectMetadataModule } from 'src/engine/metadata-modules/object-metadat
 
 import { AiRouterService } from './ai-router.service';
 
+import { AiRouterPlanGeneratorService } from './services/ai-router-plan-generator.service';
+import { AiRouterStrategyDeciderService } from './services/ai-router-strategy-decider.service';
+
 @Module({
   imports: [
     TypeOrmModule.forFeature([AgentEntity, WorkspaceEntity]),
     AiModule,
     ObjectMetadataModule,
   ],
-  providers: [AiRouterService],
+  providers: [
+    AiRouterService,
+    AiRouterStrategyDeciderService,
+    AiRouterPlanGeneratorService,
+  ],
   exports: [AiRouterService],
 })
 export class AiRouterModule {}
